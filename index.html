@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Meet Rishabh Raj, a full stack developer working with React, Node.js and PostgreSQL.">
+  <title>Rishabh Raj — Full Stack Developer</title>
+  <style>
+    /* Design tokens are shared by both themes. No external dependencies. */
+    :root {
+      color-scheme: light;
+      --page: #f4f6fa;
+      --card: #ffffff;
+      --text: #182336;
+      --muted: #526176;
+      --line: #e4e9f0;
+      --subtle: #f7f9fc;
+      --accent: #245eea;
+      --accent-hover: #194dcc;
+      --accent-soft: #eaf0ff;
+      --accent-text: #1c50d0;
+      --focus: #2563eb;
+      --success: #067347;
+      --toast: #edf8f2;
+      --toast-border: #c5edd7;
+      --shadow: 0 26px 70px rgba(30, 49, 79, .09), 0 2px 8px rgba(30, 49, 79, .04);
+      --grid: rgba(42, 67, 107, .055);
+      --glow: rgba(104, 154, 255, .15);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101726;
+      --card: #172131;
+      --text: #f0f4fa;
+      --muted: #b1bfd2;
+      --line: #304055;
+      --subtle: #1e2b3d;
+      --accent: #6b9aff;
+      --accent-hover: #8ab0ff;
+      --accent-soft: #283c60;
+      --accent-text: #a9c4ff;
+      --focus: #a7c2ff;
+      --success: #9ae5bc;
+      --toast: #1d392f;
+      --toast-border: #2c6247;
+      --shadow: 0 26px 70px rgba(0, 0, 0, .30), 0 2px 8px rgba(0, 0, 0, .12);
+      --grid: rgba(163, 188, 231, .045);
+      --glow: rgba(65, 115, 211, .15);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 280px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--page);
+      background-image:
+        radial-gradient(ellipse at 14% 4%, var(--glow), transparent 44%),
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    button, a { touch-action: manipulation; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--focus); outline-offset: 4px;
+    }
+    a { color: inherit; }
+    .shell {
+      width: min(100% - 64px, 1080px);
+      min-height: 100vh;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-block: 30px;
+    }
+    .wordmark { display: flex; align-items: center; gap: 11px; font-weight: 750; font-size: .93rem; letter-spacing: -.02em; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: #245eea; color: #fff;
+      display: grid; place-items: center;
+      font-weight: 800; font-size: .83rem; letter-spacing: -.055em;
+      box-shadow: 0 4px 12px #245eea24;
+    }
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 7px 11px 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      font-size: .8rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .theme-toggle:hover { border-color: var(--accent); }
+    .theme-icon { width: 15px; text-align: center; font-size: 17px; line-height: 1; color: var(--accent-text); }
+    .switch-track { display: inline-block; position: relative; width: 33px; height: 19px; border-radius: 20px; background: #cbd5e1; transition: background .2s; }
+    .switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #1a284530; transition: transform .2s; }
+    [data-theme="dark"] .switch-track { background: #4974cd; }
+    [data-theme="dark"] .switch-track::after { transform: translateX(14px); }
+    main { flex: 1; display: grid; align-content: center; padding-block: 24px 48px; }
+    .profile-card {
+      display: grid;
+      grid-template-columns: minmax(280px, 36%) 1fr;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 29px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: background .25s, border-color .25s;
+    }
+    .visual {
+      position: relative;
+      min-height: 552px;
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(95, 166, 255, .40), transparent 50%),
+        radial-gradient(ellipse at 94% 90%, #224dc987, transparent 57%),
+        linear-gradient(145deg,#1b4fbd,#102b72 68%,#122b64);
+      color: #fff;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .visual::before {
+      content:""; position:absolute; z-index:-1; inset:0;
+      background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg,#ffffff0d 1px,transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(145deg, #000, transparent 80%);
+    }
+    .visual::after {
+      content:""; position:absolute; z-index:-1; width: 380px; height: 380px;
+      right:-205px; bottom:-142px; border-radius:50%; border:1px solid #ffffff32;
+      box-shadow: 0 0 0 34px #ffffff08,0 0 0 78px #ffffff08,0 0 0 122px #ffffff06;
+    }
+    .visual-label { display:flex; align-items:center; gap:9px; font-size:.74rem; letter-spacing: .09em; font-weight: 650; text-transform: uppercase; color:#e0eaff; }
+    .visual-label::before { content:""; width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background:#bdd4ff; box-shadow:0 0 0 4px #bcd5ff20; }
+    .avatar-layout { display:grid; place-items:center; flex:1; padding:26px 0; }
+    .avatar-outline {
+      width: min(100%, 246px); aspect-ratio: 1;
+      border-radius: 45%; padding: 13px;
+      display:grid; place-items:center;
+      transform: rotate(-8deg);
+      border: 1px solid #e8f1ff55;
+      background: linear-gradient(135deg,#ffffff1a,#ffffff05);
+      box-shadow: inset 0 0 45px #b7d3ff12;
+    }
+    .avatar {
+      width:100%; height:100%; border-radius: 45%;
+      display:grid; place-items:center;
+      background: linear-gradient(150deg,#f0f6ff,#a8c7ff);
+      border: 1px solid #fff9;
+      color:#1946aa;
+      box-shadow:0 16px 30px #071d625a;
+      overflow:hidden; position:relative;
+    }
+    .avatar::before { content:""; position:absolute; width:120%; height:1px; background:#2866db2b; transform:rotate(-45deg); top:18%; right:-18%; }
+    .avatar::after { content:""; position:absolute; width:120%; height:1px; background:#2866db2b; transform:rotate(-45deg); bottom:18%; left:-18%; }
+    .initials { transform:rotate(8deg); font-size:clamp(3.5rem,6vw,6.3rem); line-height:1; font-weight:850; letter-spacing:-.12em; padding-right:.13em; text-shadow:0 2px 0 #fff8; }
+    .visual-bottom { display:grid; gap:5px; position: relative; padding-top: 20px; border-top:1px solid #ffffff29; }
+    .visual-bottom .location { font-size:1rem; font-weight:650; }
+    .location-dot { display:inline-block; margin-right:7px; width:8px; height:8px; background:#9bc1ff; border-radius:50%; vertical-align: 1px; }
+    .content {
+      display:flex; flex-direction:column; justify-content:center;
+      min-width:0;
+      padding: clamp(32px,5.4vw,66px);
+    }
+    h1 { margin:0; letter-spacing:-.065em; font-size:clamp(2.65rem,5.4vw,4.25rem); font-weight:800; line-height:1.03; }
+    .role { margin: 9px 0 0; color:var(--accent-text); font-size:clamp(1.13rem,2.2vw,1.45rem); font-weight:650; letter-spacing:-.02em; }
+    .bio { font-size:.98rem; color:var(--muted); margin:18px 0 0; max-width:42ch; line-height:1.75; }
+    .skills { margin-top:30px; padding-top:23px; border-top: 1px solid var(--line); }
+    .section-title { font-size: .8rem; font-weight:750; text-transform:uppercase; letter-spacing:.075em; margin:0 0 13px; color:var(--muted); }
+    .skill-list { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:9px; }
+    .skill {
+      display:inline-flex; align-items:center; gap:9px;
+      min-height:42px; padding:8px 12px 8px 9px;
+      border:1px solid var(--line); border-radius:11px;
+      background:var(--subtle); color:var(--text);
+      font-size:.88rem; font-weight:650;
+      transition:background .25s,border-color .25s,transform .15s;
+    }
+    .skill-code { display:grid; place-items:center; width:25px; height:25px; border-radius:7px; font-size:.69rem; font-weight:800; letter-spacing:-.04em; }
+    .react .skill-code { color:#0b6087;background:#d6f3fc; }
+    .node .skill-code { color:#266747;background:#d9f6e5; }
+    .postgres .skill-code { color:#274d98;background:#e0eafa; }
+    [data-theme="dark"] .react .skill-code { color:#9ee4ff;background:#20465a; }
+    [data-theme="dark"] .node .skill-code { color:#9be7bd;background:#284638; }
+    [data-theme="dark"] .postgres .skill-code { color:#bdcfff;background:#30446a; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:30px; }
+    .button {
+      display:inline-flex; justify-content:center; align-items:center; gap:10px;
+      min-height:48px; border-radius:11px; font-weight:720; font-size:.91rem;
+      padding:11px 18px; border:1px solid transparent;
+      cursor:pointer; text-decoration:none; line-height:1.4; white-space:nowrap;
+      transition:background .18s,border .18s,transform .18s;
+    }
+    .button:hover { transform:translateY(-2px); }
+    .button:active { transform:translateY(0); }
+    .primary { background:var(--accent); color:#fff; box-shadow:0 5px 12px #245eea27; }
+    .primary:hover { background:var(--accent-hover); }
+    [data-theme="dark"] .primary { color:#101d35; }
+    .secondary { border-color:var(--line); color:var(--text); background:var(--card); }
+    .secondary:hover { background:var(--subtle); border-color:var(--accent); }
+    .download-icon { width:16px; height:8px; margin-top:8px; display:inline-block; border:1.6px solid currentColor; border-top:0; border-radius:2px; position:relative; flex:none; }
+    .download-icon::before { content:""; height:10px; width:1.6px; background:currentColor; position:absolute; left:calc(50% - .8px); top:-9px; }
+    .download-icon::after { content:""; width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg); position:absolute; top:-5px;left:calc(50% - 3px); }
+    .mail-icon { font-size:1.15rem; line-height:1; }
+    .contact-help { color:var(--muted); font-size:.78rem; margin:10px 0 0; }
+    .status { margin: 12px 0 0; min-height:1.25rem; color:var(--success); font-size:.83rem; font-weight:600; }
+    .status.has-message { padding:10px 12px; border-radius:9px; border:1px solid var(--toast-border); background:var(--toast); }
+    .status.error { color:var(--text); background:var(--subtle); border-color:var(--line); }
+    footer { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:.78rem; padding:0 0 24px; }
+    .footer-link { text-decoration:none; overflow-wrap:anywhere; }
+    .footer-link:hover { text-decoration:underline; color:var(--accent-text); }
+    @media (max-width: 900px) {
+      .shell { width:min(100% - 44px, 800px); }
+      .profile-card { grid-template-columns:minmax(245px,35%) 1fr; }
+      .visual { padding:25px; min-height:510px; }
+      .content { padding:38px 30px; }
+    }
+    @media (max-width: 670px) {
+      .shell { width:calc(100% - 28px); }
+      .topbar { padding-block:18px; gap:10px; }
+      .wordmark { font-size:.84rem; gap:8px; }
+      .brand-mark { width:32px; height:32px; border-radius:9px; }
+      .theme-toggle { padding:7px 10px; gap:6px; }
+      main { padding:10px 0 27px; align-content:start; }
+      .profile-card { grid-template-columns:1fr; border-radius:23px; }
+      .visual { min-height:267px; padding:19px 21px; }
+      .avatar-layout { padding:15px 0; }
+      .avatar-outline { width:128px; padding:7px; }
+      .initials { font-size:3.5rem; }
+      .visual-bottom { padding-top:10px; gap:2px; }
+      .visual-bottom .location { font-size:.85rem; }
+      .content { padding:28px 23px 23px; }
+      h1 { font-size:clamp(2.45rem,10vw,3.3rem); }
+      .role { margin-top:6px; }
+      .bio { margin-top:14px; font-size:.94rem; }
+      .skills { margin-top:24px; padding-top:18px; }
+      .actions { margin-top:24px; }
+      .button { flex:1; padding-inline:12px; }
+      footer { padding-bottom:21px; flex-wrap:wrap; row-gap:5px; font-size:.72rem; }
+    }
+    @media (max-width:350px) {
+      .theme-toggle .theme-icon { display:none; }
+      .wordmark { gap:6px; }
+      .content { padding:24px 17px 19px; }
+      .button { flex-basis:100%; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
+    }
+  </style>
+  <script>
+    try {
+      if (localStorage.getItem('rishabh-profile-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (_) { }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="wordmark"><span class="brand-mark" aria-hidden="true">RR</span><span>Rishabh Raj</span></div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+        <span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span>
+        <span id="theme-label">Dark mode</span>
+        <span class="switch-track" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <main>
+      <article class="profile-card" aria-labelledby="profile-title">
+        <div class="visual">
+          <div class="visual-label">Personal profile</div>
+          <div class="avatar-layout">
+            <div class="avatar-outline" aria-hidden="true">
+              <div class="avatar"><span class="initials">RR</span></div>
+            </div>
+          </div>
+          <div class="visual-bottom">
+            <div class="location"><span class="location-dot" aria-hidden="true"></span>Chandigarh, India</div>
+          </div>
+        </div>
+        <div class="content">
+          <h1 id="profile-title">Rishabh Raj<span style="color:var(--accent)">.</span></h1>
+          <p class="role">Full Stack Developer</p>
+          <p class="bio">I build reliable, responsive web applications and enjoy turning complex problems into clean, practical solutions.</p>
+
+          <section class="skills" aria-labelledby="skills-title">
+            <h2 class="section-title" id="skills-title">Technical skills</h2>
+            <ul class="skill-list">
+              <li class="skill react"><span class="skill-code" aria-hidden="true">R</span>React.js</li>
+              <li class="skill node"><span class="skill-code" aria-hidden="true">JS</span>Node.js</li>
+              <li class="skill postgres"><span class="skill-code" aria-hidden="true">Pg</span>PostgreSQL</li>
+            </ul>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="button primary" id="save-contact">
+              <span class="download-icon" aria-hidden="true"></span>Save contact
+            </button>
+            <a class="button secondary" href="mailto:rishabhraj13951@gmail.com">
+              <span class="mail-icon" aria-hidden="true">✉</span>Email me
+            </a>
+          </div>
+          <p class="contact-help">Download my digital contact card (.vcf).</p>
+          <p class="status" id="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>© <span id="year">2026</span> Rishabh Raj</span>
+      <a class="footer-link" href="mailto:rishabhraj13951@gmail.com">rishabhraj13951@gmail.com</a>
+    </footer>
+  </div>
+  <script>
+    'use strict';
+
+    // Theme toggle: persist the explicit choice when storage is available.
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeLabel = document.getElementById('theme-label');
+
+    function applyTheme(theme, persist = false) {
+    const dark = theme === 'dark';
+
+    root.dataset.theme = dark ? 'dark' : 'light';
+
+    themeToggle.setAttribute('aria-pressed', String(dark));
+    themeToggle.setAttribute('aria-label', dark ? 'Light mode' : 'Dark mode');
+
+    themeIcon.textContent = dark ? '☀' : '☾';
+    themeLabel.textContent = dark ? 'Light mode' : 'Dark mode';
+
+    if (persist) {
+      try {
+        localStorage.setItem('rishabh-profile-theme', root.dataset.theme);
+      } catch (_) {
+        /* Theme still works without localStorage. */
+      }
+    }
+  }
+
+    applyTheme(root.dataset.theme);
+    themeToggle.addEventListener('click', () => {
+      applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    });
+
+    // Extra feature: generate a standards-compatible, local vCard 3.0
+    // without sending any information to a third-party server.
+    const contact = {
+      firstName: 'Rishabh',
+      lastName: 'Raj',
+      title: 'Full Stack Developer',
+      email: 'rishabhraj13951@gmail.com',
+      city: 'Mohali',
+      country: 'India'
+    };
+
+    function escapeVCard(value) {
+      return String(value)
+        .replace(/\\/g, '\\\\')
+        .replace(/\r\n|\r|\n/g, '\\n')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,');
+    }
+
+    function buildVCard(person) {
+      const esc = escapeVCard;
+      return [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:' + esc(person.lastName) + ';' + esc(person.firstName) + ';;;',
+        'FN:' + esc(person.firstName + ' ' + person.lastName),
+        'TITLE:' + esc(person.title),
+        'EMAIL;TYPE=INTERNET:' + esc(person.email),
+        'ADR;TYPE=WORK:;;;' + esc(person.city) + ';Punjab;;' + esc(person.country),
+        'END:VCARD',
+        ''
+      ].join('\r\n');
+    }
+
+    const status = document.getElementById('contact-status');
+
+    function showStatus(message, isError = false) {
+      status.textContent = message;
+      status.classList.toggle('has-message', Boolean(message));
+      status.classList.toggle('error', isError);
+    }
+
+    function saveContact() {
+      let downloadUrl;
+      let link;
+
+      try {
+        const file = new Blob([buildVCard(contact)], {
+          type: 'text/vcard;charset=utf-8'
+        });
+        downloadUrl = URL.createObjectURL(file);
+        link = document.createElement('a');
+        link.href = downloadUrl;
+        link.download = 'Rishabh-Raj.vcf';
+        document.body.appendChild(link);
+        link.click();
+        showStatus('Contact file ready. Check your downloads to save it.');
+      } catch (_) {
+        showStatus('Unable to start the download. You can still use the email link.', true);
+      } finally {
+        if (link) link.remove();
+        // Allow the browser to begin consuming the object URL before cleanup.
+        if (downloadUrl) setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      }
+    }
+
+    document.getElementById('save-contact').addEventListener('click', saveContact);
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
